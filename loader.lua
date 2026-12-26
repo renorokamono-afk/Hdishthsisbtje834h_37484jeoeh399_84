@@ -1512,7 +1512,7 @@ if Settings.Seller and Settings.Seller.Active and FileSettings.Seller then
     
                 RAP = (table.find({PS99.Normal, PS99.Pro}, game.PlaceId) and NewItem.GetDevRAP and NewItem:GetDevRAP()) or NewItem.GetRAP and NewItem:GetRAP()
                 if not RAP then 
-                    BlacklistedUIDs[UID] = true
+                    table.insert(BlacklistedUIDs, UID)
                     continue
                 end
 
@@ -1541,7 +1541,7 @@ if Settings.Seller and Settings.Seller.Active and FileSettings.Seller then
                     Save()
                     if Result == "Manipulated" then
                         warn(Result)
-                        BlacklistedUIDs[UID] = true
+                        table.insert(BlacklistedUIDs, UID)
                         continue
                     end                
                 end
