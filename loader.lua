@@ -84,9 +84,9 @@ end
 local DefaultSettings = {Sniper = false, Seller = false}
 local FileSettings = {}
 local OGFileSettings = {}
-local FolderPath = "Slurpyyy System/" .. (table.find({PETSGO.Normal, PETSGO.Pro}, game.PlaceId) and "PETS GO" or "Pet Simulator 99")
-local FileName = FolderPath .. "/" .. LocalPlayer.Name .. " Plaza.cfg"
-if not isfolder("Slurpyyy System") then makefolder("Slurpyyy System") end
+local FolderPath = "System Exodus/" .. (table.find({PETSGO.Normal, PETSGO.Pro}, game.PlaceId) and "PETS GO" or "Pet Simulator 99")
+local FileName = FolderPath .. "/" .. LocalPlayer.Name .. " Plaza Plus.cfg"
+if not isfolder("System Exodus") then makefolder("System Exodus") end
 if not isfolder(FolderPath) then makefolder(FolderPath) end
 if not isfile(FileName) then writefile(FileName, HttpService:JSONEncode(DefaultSettings)) end
 local function LoadSettings()
@@ -877,8 +877,8 @@ local function GlobalNotification(CurrentInfo, FindInfo, Percent)
     }
 
     local Message = {
-		["username"] = "SlurpyyySnipeBot",
-		["avatar_url"] = "https://i.postimg.cc/3wFBJV2K/IMG-20261206-235948.png",
+		["username"] = "System Sniper | Plaza Plus",
+		["avatar_url"] = "https://i.gyazo.com/dbefd0df338c7ff9c08fc85ecea0df94.png",
         --["content"] = (tonumber(DiscordUserId) and "» <@"..tostring(DiscordUserId)..">" or ""),
         ["content"] = "",
         ["embeds"] = {
@@ -888,8 +888,8 @@ local function GlobalNotification(CurrentInfo, FindInfo, Percent)
                 ["description"] = table.concat(Description, "\n"),
                 ["timestamp"] = DateTime.now():ToIsoDate(),
                 ["footer"] = {
-                    ["icon_url"] = "https://i.postimg.cc/nV0vWqG3/yinyang-avatar.png",
-                    ["text"] = "PS99 BOOTH SNIPER"
+                    ["icon_url"] = "https://i.gyazo.com/784ff41bd2b15e0046c8b621fab31990.png",
+                    ["text"] = "System Sniper"
                 },
                 ["thumbnail"] = { 
                     ["url"] = "https://biggamesapi.io/image/"..Library.Functions.ParseAssetId(CurrentInfo.Icon)
@@ -912,8 +912,8 @@ local function SniperNotification(CurrentInfo, FindInfo, Percent)
     }
 
     local Message = {
-		["username"] = "SlurpyyySnipeBot",
-		["avatar_url"] = "https://i.postimg.cc/3wFBJV2K/IMG-20261206-235948.png",
+		["username"] = "System Sniper | Plaza Plus",
+		["avatar_url"] = "https://i.gyazo.com/dbefd0df338c7ff9c08fc85ecea0df94.png",
         ["embeds"] = {
             {
                 ["color"] = Color,
@@ -921,8 +921,8 @@ local function SniperNotification(CurrentInfo, FindInfo, Percent)
                 ["description"] = table.concat(Description, "\n"),
                 ["timestamp"] = DateTime.now():ToIsoDate(),
                 ["footer"] = {
-                    ["icon_url"] = "https://i.postimg.cc/nV0vWqG3/yinyang-avatar.png",
-                    ["text"] = "PS99 BOOTH SNIPER"
+                    ["icon_url"] = "https://i.gyazo.com/784ff41bd2b15e0046c8b621fab31990.png",
+                    ["text"] = "System Sniper"
                 },
                 ["thumbnail"] = { 
                     ["url"] = "https://biggamesapi.io/image/"..Library.Functions.ParseAssetId(CurrentInfo.Icon)
@@ -948,8 +948,8 @@ local function SellerNotification(CurrentInfo)
     }
 
     local Message = {
-		["username"] = "SlurpyyySnipeBot",
-		["avatar_url"] = "https://i.postimg.cc/3wFBJV2K/IMG-20261206-235948.png",
+		["username"] = "System Sniper | Plaza Plus",
+		["avatar_url"] = "https://i.gyazo.com/dbefd0df338c7ff9c08fc85ecea0df94.png",
         ["embeds"] = {
             {
                 ["color"] = 12035327,
@@ -957,8 +957,8 @@ local function SellerNotification(CurrentInfo)
                 ["description"] = table.concat(Description, "\n"),
                 ["timestamp"] = DateTime.now():ToIsoDate(),
                 ["footer"] = {
-                    ["icon_url"] = "https://i.postimg.cc/nV0vWqG3/yinyang-avatar.png",
-                    ["text"] = "PS99 BOOTH SNIPER"
+                    ["icon_url"] = "https://i.gyazo.com/784ff41bd2b15e0046c8b621fab31990.png",
+                    ["text"] = "System Sniper"
                 },
                 ["thumbnail"] = { 
                     ["url"] = "https://biggamesapi.io/image/"..Library.Functions.ParseAssetId(CurrentInfo.Icon)
