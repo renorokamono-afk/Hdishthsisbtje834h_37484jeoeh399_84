@@ -618,7 +618,7 @@ local function ReturnDaily(Data)
     local DayStart = os.time() - (24 * 60 * 60)
     local Average = {}
     for i = #Data, 1, -1 do
-        if Data[i][1] / 1000 >= DayStart then
+        if Data[i][1] >= DayStart then
             table.insert(Average, Data[i])
         else
             break
@@ -877,7 +877,7 @@ local function GlobalNotification(CurrentInfo, FindInfo, Percent)
     }
 
     local Message = {
-		["username"] = "System Sniper | Plaza Plus",
+		["username"] = "System Exodus | Plaza Plus",
 		["avatar_url"] = "https://i.gyazo.com/dbefd0df338c7ff9c08fc85ecea0df94.png",
         --["content"] = (tonumber(DiscordUserId) and "» <@"..tostring(DiscordUserId)..">" or ""),
         ["content"] = "",
@@ -889,7 +889,7 @@ local function GlobalNotification(CurrentInfo, FindInfo, Percent)
                 ["timestamp"] = DateTime.now():ToIsoDate(),
                 ["footer"] = {
                     ["icon_url"] = "https://i.gyazo.com/784ff41bd2b15e0046c8b621fab31990.png",
-                    ["text"] = "System Sniper"
+                    ["text"] = "@Jxnt - discord.gg/Fyeju7nv3m"
                 },
                 ["thumbnail"] = { 
                     ["url"] = "https://biggamesapi.io/image/"..Library.Functions.ParseAssetId(CurrentInfo.Icon)
@@ -912,7 +912,7 @@ local function SniperNotification(CurrentInfo, FindInfo, Percent)
     }
 
     local Message = {
-		["username"] = "System Sniper | Plaza Plus",
+		["username"] = "System Exodus | Plaza Plus",
 		["avatar_url"] = "https://i.gyazo.com/dbefd0df338c7ff9c08fc85ecea0df94.png",
         ["embeds"] = {
             {
@@ -922,7 +922,7 @@ local function SniperNotification(CurrentInfo, FindInfo, Percent)
                 ["timestamp"] = DateTime.now():ToIsoDate(),
                 ["footer"] = {
                     ["icon_url"] = "https://i.gyazo.com/784ff41bd2b15e0046c8b621fab31990.png",
-                    ["text"] = "System Sniper"
+                    ["text"] = "@Jxnt - discord.gg/Fyeju7nv3m"
                 },
                 ["thumbnail"] = { 
                     ["url"] = "https://biggamesapi.io/image/"..Library.Functions.ParseAssetId(CurrentInfo.Icon)
@@ -948,7 +948,7 @@ local function SellerNotification(CurrentInfo)
     }
 
     local Message = {
-		["username"] = "System Sniper | Plaza Plus",
+		["username"] = "System Exodus | Plaza Plus",
 		["avatar_url"] = "https://i.gyazo.com/dbefd0df338c7ff9c08fc85ecea0df94.png",
         ["embeds"] = {
             {
@@ -958,7 +958,7 @@ local function SellerNotification(CurrentInfo)
                 ["timestamp"] = DateTime.now():ToIsoDate(),
                 ["footer"] = {
                     ["icon_url"] = "https://i.gyazo.com/784ff41bd2b15e0046c8b621fab31990.png",
-                    ["text"] = "System Sniper"
+                    ["text"] = "@Jxnt - discord.gg/Fyeju7nv3m"
                 },
                 ["thumbnail"] = { 
                     ["url"] = "https://biggamesapi.io/image/"..Library.Functions.ParseAssetId(CurrentInfo.Icon)
@@ -1010,8 +1010,9 @@ local function ProcessItem(CurrentInfo, Data, Booth)
                 Result = ManipulatedInfo.Result
                 TempRAP[CurrentInfo.Display] = Result
             else
+                RAPData = nil
                 pcall(function()
-                    RAPData = HttpService:JSONDecode(game:HttpGet("https://ps99rap.com/api/get/rap?id=" .. CurrentInfo.Display:lower():gsub(" ", "%%20"))).data
+                    RAPData = HttpService:JSONDecode(game:HttpGet("https://ps99rap.com/api/item/" .. CurrentInfo.Display:gsub(" ", "_") .. "/rap_history")).data
                 end)
                 if RAPData then
                     Result = DetermineTrend(RAPData)
@@ -1525,8 +1526,9 @@ if Settings.Seller and Settings.Seller.Active and FileSettings.Seller then
                         Result = ManipulatedInfo.Result
                         TempRAP[ItemData.Display] = Result
                     else
+                        RAPData = nil
                         pcall(function()
-                            RAPData = HttpService:JSONDecode(game:HttpGet("https://ps99rap.com/api/get/rap?id=" .. ItemData.Display:lower():gsub(" ", "%%20"))).data
+                            RAPData = HttpService:JSONDecode(game:HttpGet("https://ps99rap.com/api/item/" .. ItemData.Display:gsub(" ", "_") .. "/rap_history")).data
                         end)
                         if RAPData then
                             Result = DetermineTrend(RAPData)
