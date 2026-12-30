@@ -84,9 +84,9 @@ end
 local DefaultSettings = {Sniper = false, Seller = false}
 local FileSettings = {}
 local OGFileSettings = {}
-local FolderPath = "System Exodus/" .. (table.find({PETSGO.Normal, PETSGO.Pro}, game.PlaceId) and "PETS GO" or "Pet Simulator 99")
+local FolderPath = "System Sniper/" .. (table.find({PETSGO.Normal, PETSGO.Pro}, game.PlaceId) and "PETS GO" or "Pet Simulator 99")
 local FileName = FolderPath .. "/" .. LocalPlayer.Name .. " Plaza Plus.cfg"
-if not isfolder("System Exodus") then makefolder("System Exodus") end
+if not isfolder("System Sniper") then makefolder("System Sniper") end
 if not isfolder(FolderPath) then makefolder(FolderPath) end
 if not isfile(FileName) then writefile(FileName, HttpService:JSONEncode(DefaultSettings)) end
 local function LoadSettings()
@@ -877,7 +877,7 @@ local function GlobalNotification(CurrentInfo, FindInfo, Percent)
     }
 
     local Message = {
-		["username"] = "System Exodus | Plaza Plus",
+		["username"] = "System Sniper | Plaza Plus",
 		["avatar_url"] = "https://i.gyazo.com/dbefd0df338c7ff9c08fc85ecea0df94.png",
         --["content"] = (tonumber(DiscordUserId) and "» <@"..tostring(DiscordUserId)..">" or ""),
         ["content"] = "",
@@ -889,7 +889,7 @@ local function GlobalNotification(CurrentInfo, FindInfo, Percent)
                 ["timestamp"] = DateTime.now():ToIsoDate(),
                 ["footer"] = {
                     ["icon_url"] = "https://i.gyazo.com/784ff41bd2b15e0046c8b621fab31990.png",
-                    ["text"] = "@Jxnt - discord.gg/Fyeju7nv3m"
+                    ["text"] = "System Sniper"
                 },
                 ["thumbnail"] = { 
                     ["url"] = "https://biggamesapi.io/image/"..Library.Functions.ParseAssetId(CurrentInfo.Icon)
@@ -912,7 +912,7 @@ local function SniperNotification(CurrentInfo, FindInfo, Percent)
     }
 
     local Message = {
-		["username"] = "System Exodus | Plaza Plus",
+		["username"] = "System Sniper | Plaza Plus",
 		["avatar_url"] = "https://i.gyazo.com/dbefd0df338c7ff9c08fc85ecea0df94.png",
         ["embeds"] = {
             {
@@ -922,7 +922,7 @@ local function SniperNotification(CurrentInfo, FindInfo, Percent)
                 ["timestamp"] = DateTime.now():ToIsoDate(),
                 ["footer"] = {
                     ["icon_url"] = "https://i.gyazo.com/784ff41bd2b15e0046c8b621fab31990.png",
-                    ["text"] = "@Jxnt - discord.gg/Fyeju7nv3m"
+                    ["text"] = "System Sniper"
                 },
                 ["thumbnail"] = { 
                     ["url"] = "https://biggamesapi.io/image/"..Library.Functions.ParseAssetId(CurrentInfo.Icon)
@@ -948,7 +948,7 @@ local function SellerNotification(CurrentInfo)
     }
 
     local Message = {
-		["username"] = "System Exodus | Plaza Plus",
+		["username"] = "System Sniper | Plaza Plus",
 		["avatar_url"] = "https://i.gyazo.com/dbefd0df338c7ff9c08fc85ecea0df94.png",
         ["embeds"] = {
             {
@@ -958,7 +958,7 @@ local function SellerNotification(CurrentInfo)
                 ["timestamp"] = DateTime.now():ToIsoDate(),
                 ["footer"] = {
                     ["icon_url"] = "https://i.gyazo.com/784ff41bd2b15e0046c8b621fab31990.png",
-                    ["text"] = "@Jxnt - discord.gg/Fyeju7nv3m"
+                    ["text"] = "System Sniper"
                 },
                 ["thumbnail"] = { 
                     ["url"] = "https://biggamesapi.io/image/"..Library.Functions.ParseAssetId(CurrentInfo.Icon)
