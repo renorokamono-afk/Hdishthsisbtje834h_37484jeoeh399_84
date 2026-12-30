@@ -711,7 +711,7 @@ local BlacklistedUIDs = {}
 local function FindItem(Data, ReturnAmount)
     local Count = 0
     local Inventories = {}
-    if Data.ID:find("All Huges") or Data.ID:find("All Titanics") then
+    if Data.ID:find("All Huges") then
         table.insert(Inventories, GetInventoryByClass("Pet"))
     elseif Data.Class then
         table.insert(Inventories, GetInventoryByClass(Data.Class))
