@@ -1101,6 +1101,7 @@ local function ProcessBooth(Booth, Data)
         if BoothInfo ~= "Listings" then continue end
         for ItemUID, ItemInfo in next, InfoValues do
             local ItemData = ItemInfo.Item._data
+			if ItemInfo.Item.Class.Name == "Card" then continue end
             local CurrentInfo = {
                 UID = ItemUID,
                 ID = ItemData.id,
