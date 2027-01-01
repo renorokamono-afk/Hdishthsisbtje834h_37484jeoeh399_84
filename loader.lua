@@ -75,8 +75,8 @@ if table.find({PS99.Pro, PS99.Normal, PETSGO.Normal, PETSGO.Pro}, game.PlaceId) 
     repeat task.wait() 
         Interacts = getsenv(NLibrary.Client:FindFirstChild("BoothCmds") or LocalPlayer.PlayerScripts.Scripts.Game["Trading Plaza"]["Booths Frontend"]).updateAllInteracts
     until Interacts
-    ClaimedBooths = getupvalues(Interacts)[1]
-    BoothsInteractive = getupvalues(Interacts)[3]
+    ClaimedBooths = getupvalues(Interacts)[3]
+    BoothsInteractive = getupvalues(Interacts)[5]
 end
 
 
